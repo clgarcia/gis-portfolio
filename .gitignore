@@ -9,11 +9,8 @@ Thumbs.db
 .DS_Store
 
 # Documentation files (local notes and references)
-START-HERE.md
-CACHE-CLEAR-INSTRUCTIONS.md
 CONTENT-NOTES.md
-SECURITY-REVIEW.md
-WINDOWS-CHECKLIST.md
+
 
 # Development and build utility scripts
 build-site.cmd
