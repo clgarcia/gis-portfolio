@@ -1,0 +1,17 @@
+import { readFile, writeFile, readdir } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import { publicContent } from '../src/content.js';
+const source=JSON.parse(await readFile(new URL('../public/content.json',import.meta.url),'utf8'));
+const published=publicContent(source);
+await writeFile(new URL('../dist/content.json',import.meta.url),JSON.stringify(published,null,2)+'\n');
+const files=await readdir(new URL('../dist/assets',import.meta.url));
+const code=(await Promise.all(files.filter(f=>/\.js$/.test(f)).map(f=>readFile(new URL(`../dist/assets/${f}`,import.meta.url),'utf8')))).join('\n');
+for(const marker of ['showDirectoryPicker','showSaveFilePicker','cody-gis-portfolio-draft-v1','Portfolio studio','localStorage','Edit content'])assert(!code.includes(marker),`Editor marker leaked into build: ${marker}`);
+assert(!files.some(f=>/Editor|editor|\.map$/.test(f)),'Editor or source maps leaked into build');
+const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
+assert(html.includes('Content-Security-Policy'),'Missing production CSP');
+assert(!html.includes('unsafe-inline')&&!html.includes('unsafe-eval'),'Unsafe production CSP');
+assert(!/<script(?![^>]*\bsrc=)[^>]*>\s*[^<\s]/i.test(html),'Inline script found');
+assert(!html.includes('src="/assets/'),'Absolute asset path breaks GitHub project Pages');
+assert([...published.projects,...published.events,...published.posts].every(p=>p.published),'Unpublished entry in deployed content');
+console.log('Production checks passed: relative assets, CSP, editor excluded, drafts stripped.');
