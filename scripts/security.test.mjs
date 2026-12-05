@@ -4,6 +4,11 @@ import { readFileSync } from 'node:fs';
 import { safeLink, safeImage, validateContent, publicContent, validDate } from '../src/content.js';
 const data=JSON.parse(readFileSync(new URL('../public/content.json',import.meta.url),'utf8'));
 const clone=()=>structuredClone(data);
+const firstPost=(c)=>{
+  if(!Array.isArray(c.posts))c.posts=[];
+  if(!c.posts[0])c.posts.push({id:'test-post',title:'Test post',category:'Test',date:'2026-01-01',excerpt:'Test excerpt',body:'Test body',image:'',published:true});
+  return c.posts[0];
+};
 test('curated source content validates',()=>assert.deepEqual(validateContent(data),[]));
 for(const url of ['javascript:alert(1)','data:text/html,<script>alert(1)</script>','http://example.com','//example.com','https://user:pass@example.com','file:///tmp/file'])test(`reject unsafe link: ${url.split(':')[0]}`,()=>assert.equal(safeLink(url),''));
 test('HTTPS links are accepted',()=>assert.equal(safeLink('https://github.com/user/repo'),'https://github.com/user/repo'));
@@ -11,13 +16,13 @@ for(const image of ['../private.png','images/../private.png','https://tracker.ex
 test('local image paths are accepted',()=>assert.equal(safeImage('images/my-project-1.webp'),'images/my-project-1.webp'));
 test('duplicate project IDs rejected',()=>{const c=clone();c.projects[1].id=c.projects[0].id;assert(validateContent(c).some(e=>e.includes('unique')));});
 test('overlong content rejected',()=>{const c=clone();c.projects[0].title='x'.repeat(86);assert(validateContent(c).length>0);});
-test('invalid booleans rejected',()=>{const c=clone();c.posts[0].published='false';assert(validateContent(c).length>0);});
+test('invalid booleans rejected',()=>{const c=clone();firstPost(c).published='false';assert(validateContent(c).length>0);});
 test('malformed import groups rejected',()=>{const c=clone();c.events=null;assert(validateContent(c).length>0);});
 test('invalid dates rejected; leap-day allowed',()=>{assert(!validDate('2026-02-30'));assert(validDate('2024-02-29'));assert(!validDate('2025-02-29'));});
 test('email header injection rejected',()=>{const c=clone();c.profile.email='you@example.com?bcc=other@example.com';assert(validateContent(c).length>0);});
 test('external image rejected by content validator',()=>{const c=clone();c.projects[0].image='https://example.com/a.png';assert(validateContent(c).length>0);});
 test('unpublished records stripped without mutating source',()=>{const c=clone();c.projects[0].published=false;const p=publicContent(c);assert(!p.projects.some(x=>x.id===c.projects[0].id));assert(c.projects.length===data.projects.length);assert(!p.posts.some(x=>!x.published));assert(!p.events.some(x=>!x.published));});
-test('HTML stored as plain text, no HTML injection APIs in application source',()=>{const c=clone();c.posts[0].body='<img src=x onerror=alert(1)>';assert.deepEqual(validateContent(c),[]);for(const file of ['App.jsx','Editor.jsx','main.jsx']){const s=readFileSync(new URL(`../src/${file}`,import.meta.url),'utf8');assert(!/dangerouslySetInnerHTML|\.innerHTML\s*=|\beval\s*\(|new Function\s*\(/.test(s));}});
+test('HTML stored as plain text, no HTML injection APIs in application source',()=>{const c=clone();firstPost(c).body='<img src=x onerror=alert(1)>';assert.deepEqual(validateContent(c),[]);for(const file of ['App.jsx','Editor.jsx','main.jsx']){const s=readFileSync(new URL(`../src/${file}`,import.meta.url),'utf8');assert(!/dangerouslySetInnerHTML|\.innerHTML\s*=|\beval\s*\(|new Function\s*\(/.test(s));}});
 test('malformed title does not crash the validator',()=>{const c=clone();c.projects[0].title=42;assert(validateContent(c).length>0);});
 test('unexpected fields rejected and excluded from public output',()=>{const c=clone();c.profile.privateNotes='Do not deploy';assert(validateContent(c).length>0);assert(!('privateNotes' in publicContent(c).profile));});
 test('mailto query characters rejected in email local part',()=>{const c=clone();c.profile.email='you?bcc=hidden@example.com';assert(validateContent(c).length>0);});
@@ -38,7 +43,7 @@ test('published screenshots require image and alt description',()=>{assert(valid
 test('empty screenshot can be saved in an unpublished draft',()=>assert.deepEqual(validateSections([{...sectionImage,image:'',alt:''}],'Note',false),[]));
 test('published note must have real text sections',()=>{assert(validateSections([],'Note',true).length>0);assert(validateSections([{...sectionText,text:' '}],'Note',true).length>0);});
 test('malformed nested sections return errors',()=>{assert(validateSections('text').length>0);assert(validateSections([null,42,[]]).length>0);assert(validateSections([{...sectionText,text:null}]).length>0);});
-test('legacy notes migrate preserving paragraph and image order',()=>{const c=clone();delete c.posts[0].sections;c.posts[0].body='First paragraph.\n\nSecond paragraph.';c.posts[0].image='images/curve-number.png';assert.deepEqual(validateContent(c),[]);const m=migrateNotes(c);assert.deepEqual(m.posts[0].sections.map(s=>s.type),['text','image','text']);assert.equal(m.posts[0].sections[2].text,'Second paragraph.');assert.equal(m.posts[0].body,'');assert.equal(c.posts[0].body,'First paragraph.\n\nSecond paragraph.');});
+test('legacy notes migrate preserving paragraph and image order',()=>{const c=clone();const p=firstPost(c);delete p.sections;p.body='First paragraph.\n\nSecond paragraph.';p.image='images/curve-number.png';assert.deepEqual(validateContent(c),[]);const m=migrateNotes(c);assert.deepEqual(m.posts[0].sections.map(s=>s.type),['text','image','text']);assert.equal(m.posts[0].sections[2].text,'Second paragraph.');assert.equal(m.posts[0].body,'');assert.equal(c.posts[0].body,'First paragraph.\n\nSecond paragraph.');});
 test('explicit empty sections do not revive legacy body',()=>assert.deepEqual(noteSections({sections:[],body:'Old text',image:'images/curve-number.png'}),[]));
 test('reading time counts all text sections',()=>assert.equal(noteReadTime({sections:[{...sectionText,text:Array(450).fill('word').join(' ')}]}),3));
-test('note section order preserved in public output',()=>{const c=clone();c.posts[0].sections=[sectionText,sectionImage,{...sectionText,id:'text-two'}];assert.deepEqual(publicContent(c).posts[0].sections.map(x=>x.id),['text-one','image-one','text-two']);});
+test('note section order preserved in public output',()=>{const c=clone();firstPost(c).sections=[sectionText,sectionImage,{...sectionText,id:'text-two'}];assert.deepEqual(publicContent(c).posts[0].sections.map(x=>x.id),['text-one','image-one','text-two']);});
