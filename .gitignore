@@ -1,4 +1,4 @@
-node_modules/
+git push origin mainnode_modules/
 dist/
 backups/
 .verification/
@@ -10,7 +10,10 @@ Thumbs.db
 
 # Documentation files (local notes and references)
 CONTENT-NOTES.md
-
+CACHE-CLEAR-INSTRUCTIONS.md
+SECURITY-REVIEW.md
+START-HERE.md
+WINDOWS-CHECKLIST.md
 
 # Development and build utility scripts
 build-site.cmd
