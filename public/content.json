@@ -11,7 +11,7 @@
     "email": "codygcia@gmail.com",
     "linkedin": "https:/www.linkedin.com/in/codygarcia1",
     "github": "https://github.com/clgarcia",
-    "portrait": "images/portrait.webp",
+    "portrait": "images/upload-1796448293037.jpg",
     "skills": "Python, ArcPy, SQL, PostgreSQL / PostGIS, JavaScript / TypeScript, ArcGIS Enterprise, GeoServer, GRASS GIS, Spatial Analysis, Data Management, UAV Technology, ArcGIS Pro, AGOL"
   },
   "projects": [
@@ -22,7 +22,7 @@
       "summary": "Automating watershed curve-number layers for hydrologic modeling.",
       "impact": "6–8 hours of manual work turned into a tool that runs in under two minutes. ",
       "image": "images/curve-number.png",
-      "imageAlt": "Python function used to assign curve-number values to watershed features",
+      "imageAlt": "Python function used to assign curve-number values to watershed features.",
       "goal": "Create consistent curve-number layers from soil and land-use data.",
       "contribution": "An arcpy Python function that calculates curve number for each soil polygon within the project footprint. The function clips the SSURGO data to the project footprint, joins spatial and tabular SSURGO datasets, and assigns a curve number value based off soil type and landcover type. ",
       "result": "An ArcGIS Pro script that successfully computes curve number from soils and landcover data. The tool increased quality assurance by creating consistent repeatable outputs. ",
@@ -39,7 +39,7 @@
       "summary": "A field-to-dashboard workflow for the Georgetown Water Initiative.",
       "impact": "Offline collection. Connected review.",
       "image": "images/upload-1796271414362.jpg",
-      "imageAlt": "Illustrative field collection map; not a screenshot of the Georgetown application",
+      "imageAlt": "Esri experience builder application.",
       "goal": "Create a database management plan and visualization tool for field data collection teams. ",
       "contribution": "Integrated Field Maps, Survey123, Trimble GPS, hosted feature layers, and Experience Builder.",
       "result": "A database management solution for field teams to conduct offline sample collection with ArcGIS Field Maps, Survey123, and Trimble handheld GPS units. ",
@@ -71,9 +71,9 @@
       "title": "From flight plan to terrain surface.",
       "category": "UAV | GPS",
       "summary": "UAV photogrammetry, GPS data collection, and open-source terrain processing.",
-      "impact": "Reported vertical error: 0.715 m",
+      "impact": "Reported vertical error: 0.715 m.",
       "image": "images/upload-1792037930229.jpg",
-      "imageAlt": "Terrain surface and analysis figure from the UAV photogrammetry",
+      "imageAlt": "Terrain surface and analysis figure from the UAV photogrammetry.",
       "goal": "Create and assess a terrain surface from UAV imagery and surveyed ground control points.",
       "contribution": "Planned flights, piloted UAV flights, processed UAV data with WebODM, classified point cloud Lidar.",
       "result": "Produced DEM / DTM outputs using structure from motion point cloud. Mosaicked updated DEM into existing 1-meter DEM, corrected mosaic seams using weighted smooth function in GRASS GIS.",
@@ -90,7 +90,7 @@
       "summary": "Relational sample data brought into an accessible EPA field-data app.",
       "impact": "10 sample types. One spatial view.",
       "image": "images/epa-sampling.webp",
-      "imageAlt": "EPA sample-data application landing page from the original portfolio",
+      "imageAlt": "EPA sample-data application landing page from the original portfolio.",
       "goal": "Organize field samples and make progress visible to project stakeholders.",
       "contribution": "Designed the relational data plan, SQL views, hosted layers, and formatted web-map pop-ups.",
       "result": "Connected ten sample types to survey locations and supported weekly progress and quality checks.",
@@ -107,7 +107,7 @@
       "summary": "GIS experience at NASA’s Wallops Flight Facility in 2017.",
       "impact": "Consolidated spatial data in ArcGIS portal shared in a custom web application. ",
       "image": "images/nasa-app.webp",
-      "imageAlt": "Internship capstone poster for the Wallops range GIS application",
+      "imageAlt": "Internship capstone poster for the Wallops range GIS application.",
       "goal": "Centralize spatial information used in range operation planning. Display in a custom web application that can perform basic and advanced geoprocessing. ",
       "contribution": "A database management system that ingests spatial and tabular data into ArcGIS Portal using SQL and Python. The application organized data for project managers to perform launch operations without the technical knowledge needed to manage the data in standalone applications. ",
       "result": "The application was maintained through periodic uploads to a folder that rested on a secure server. Python scraped the data by file name and appended data to hosted feature layers and tables in ArcGIS Portal. ",
@@ -122,12 +122,12 @@
       "title": "Colorado Floodplain Mapping",
       "category": "Database Management | Risk Mapping",
       "summary": "Reducing threat to life and property through floodplain mapping for the Colorado Water Conservation Board (CWCB). ",
-      "impact": "13+ Colorado Counties with Updated Flood Risk",
+      "impact": "15 Colorado Counties with Updated Flood Risk",
       "image": "images/upload-1796271442142.jpg",
-      "imageAlt": "Illustrative map of Colorado Counties",
+      "imageAlt": "Map of Colorado Counties that I have published flood risk data for. ",
       "goal": "Transform hydrologic and hydraulic modeling outputs to mappable flood risk to help create flood resilient communities in Colorado.",
-      "contribution": "I built and database management system for the contract. These projects typically span 3-5 years and have required data schemas for each deliverable. I implemented quality control checkpoints for each deliverable to ensure consistent product delivery. ",
-      "result": "Over 13 counties have updated flood risk from the studies performed by our flood risk team. I became the GIS lead for the project in 2022 and the assistant project manager in 2023.",
+      "contribution": "I built a database management system for the contract. These projects typically span 3-5 years and have required data schemas for each deliverable. I implemented quality control checkpoints for each deliverable to ensure consistent product delivery. ",
+      "result": "Our team completed floodplain mapping for 15 counties in Colorado. Most of the studies have been published as base level engineering best available information, but some are being published in the National Flood Hazard Layer for the National Flood Insurance Program. ",
       "lesson": "Transparency is so important when relaying technical information to stakeholders. If results are reproducible, and information is presented in a clear and concise manner, it can establish credibility in the products provided by each study. ",
       "tools": "ArcGIS Pro, ArcGIS Online, Experience Builder, PowerPoint, Excel, SQL, Arcade, Cartography, RiskMAP, FEMA",
       "link": "",
@@ -136,7 +136,7 @@
     },
     {
       "id": "aiml-landcover",
-      "title": "Automated machine learning for custom land cover land use maps",
+      "title": "Automated machine learning for custom land cover land use maps.",
       "category": "Automation",
       "summary": "Land cover and land use maps from high resolution orthoimagery using open-source tools and Python libraries. ",
       "impact": "Jupyter notebook that develops custom land cover and land use files. ",
@@ -144,8 +144,8 @@
       "imageAlt": "Example output from Jupyter notebook.",
       "goal": "Use open-source Python libraries to create custom land cover land use datasets for hydrologic modeling. The NLCD is built using 10m resolution and this script allows for sub-meter land cover land use generation. ",
       "contribution": "A Jupyter notebook that ingests high resolution orthoimagery, roads from Open Street Map (OSM), building footprints from Microsoft Building footprints and computes a land cover dataset using GRASS GIS geoprocessing and PyTorch semantic segmentation. ",
-      "result": "Automated LCLU GeoTIFF from hi-res orthoimagery ",
-      "lesson": "Open source libraries can be much faster than ArcPy for certain raster operations. ",
+      "result": "Automated LCLU GeoTIFF from hi-res orthoimagery.",
+      "lesson": "Rasterio provides efficient raster data processing, memory-efficient handling of large datasets, and powerful capabilities for raster workflow automation.",
       "tools": "GRASS GIS, Python, PyTorch, Machine Learning",
       "link": "",
       "featured": false,
@@ -252,5 +252,111 @@
       "published": true
     }
   ],
-  "posts": []
+  "posts": [
+    {
+      "id": "post1",
+      "title": "Using AI to Optimize Arcade Pop-Up Performance in ArcGIS Experience Builder",
+      "category": "AI/Programming",
+      "date": "2026-10-21",
+      "excerpt": "Leveraging artificial intelligence to improve GIS application performance and user experience",
+      "body": "",
+      "image": "",
+      "published": true,
+      "sections": [
+        {
+          "id": "section-mx9ue1jv-79gfj",
+          "type": "text",
+          "heading": "The Challenge",
+          "text": "While developing a web application in ArcGIS Experience Builder, I encountered a significant performance issue. Multiple computationally heavy Arcade expressions were causing pop-ups to take approximately 30 seconds to load.\n\nAlthough the expressions returned the intended information, the delay negatively impacted the user experience. Rather than sacrificing functionality or removing valuable information, I explored how artificial intelligence could help optimize the underlying code."
+        },
+        {
+          "id": "section-mx9uvi47-6l6du",
+          "type": "text",
+          "heading": "AI-Assisted Code Optimization",
+          "text": "Arcade is a powerful scripting language within the Esri ecosystem, but complex expressions can introduce unnecessary computational overhead. Common performance bottlenecks include:\n\n- Redundant FeatureSet queries.\n- Repeated calculations across multiple expressions.\n- Retrieval of unnecessary attributes and geometry.\n- Inefficient iterations and spatial queries.\n\nUsing AI, I was able to analyze the existing expressions and identify opportunities to simplify the code. The objective was to preserve the existing functionality while reducing the computational workload required to generate each pop-up."
+        },
+        {
+          "id": "section-mx9uvzph-m67ng",
+          "type": "text",
+          "heading": " The Solution",
+          "text": "The solution was to consolidate multiple computationally heavy Arcade expressions into a single, lightweight expression.\n\nThis approach creates opportunities to reuse variables, streamline data retrieval, and eliminate redundant operations. It also centralizes the underlying logic, making the code easier to maintain.\n\nThe key was not simply reducing the number of expressions, but reducing the total amount of work required to produce the same information.\n"
+        },
+        {
+          "id": "section-mx9vbgzd-ng46t",
+          "type": "image",
+          "image": "images/upload-1796442268355.jpg",
+          "alt": "Table of original arcade and AI assisted arcade compared.",
+          "caption": ""
+        },
+        {
+          "id": "section-mx9uxngf-4yyc7",
+          "type": "text",
+          "heading": "AI as a Force Multiplier for GIS Professionals",
+          "text": "One of the most valuable applications of AI in GIS is its ability to accelerate technical problem-solving. AI can help developers identify inefficiencies, explore alternative solutions, and optimize existing code without spending extensive time manually troubleshooting.\n\nHowever, AI-generated code should always be validated for accuracy, compatibility, and performance. Understanding the underlying GIS architecture and scripting environment remains essential.\n\nThe real value comes from combining professional GIS expertise with AI-assisted development."
+        },
+        {
+          "id": "section-mx9uyvhp-zwdfn",
+          "type": "text",
+          "heading": "Final Thoughts",
+          "text": "Improving GIS application performance does not always require upgrading infrastructure, modifying databases, or rebuilding an application. Sometimes, the most effective solution is simplifying the existing code.\n\nThis experience demonstrated how AI can help GIS professionals develop more efficient, maintainable, and responsive web applications without sacrificing functionality.\n\nThe future of AI in GIS extends beyond automated mapping and spatial analysis. Sometimes, its greatest value is making the technology we already have work better."
+        }
+      ]
+    },
+    {
+      "id": "post2",
+      "title": "Improving GIS workflows by customizing the ArcGIS Pro layout and ribbon.",
+      "category": "ArcGIS Pro",
+      "date": "2026-11-19",
+      "excerpt": "Creating a personalized GIS working environment through custom tools, ribbon elements, and add-ins.",
+      "body": "",
+      "image": "",
+      "published": true,
+      "sections": [
+        {
+          "id": "section-mx9xh2cx-p94rg",
+          "type": "text",
+          "heading": "Moving Beyond the Default Interface",
+          "text": "ArcGIS Pro provides an extensive collection of geoprocessing tools, editing capabilities, and spatial analysis functions. However, repeatedly navigating between ribbon tabs and searching for tools can become inefficient.\n\nCustomizing the ribbon allows GIS professionals to organize frequently used tools, Python scripts, and automated workflows into a centralized, task-specific interface."
+        },
+        {
+          "id": "section-mx9xk4ue-kyrik",
+          "type": "text",
+          "heading": "Creating a Custom GIS Toolbar",
+          "text": "ArcGIS Pro provides built-in ribbon customization capabilities without requiring any programming experience.\n\nTo get started:\n\n1. Navigate to **Project > Options > Customize the Ribbon**.\n2. Create a new tab and assign it a descriptive name.\n3. Create groups within the tab to organize related tools.\n4. Add existing geoprocessing tools, commands, or custom script tools.\n5. Rename commands and modify supported icons to improve recognition.\n6. Export the ribbon configuration for sharing with other GIS professionals.\n\nFor example, a dedicated Watershed Tools ribbon could contain groups for data management, hydrologic analysis, mapping, and quality control."
+        },
+        {
+          "id": "section-mx9xofjq-cevth",
+          "type": "text",
+          "heading": "Taking Customization Further with Add-Ins",
+          "text": "For more advanced customization, the ArcGIS Pro SDK for .NET allows developers to create custom add-ins that extend the application's functionality and interface.\n\nUnlike standard ribbon customization, add-ins provide greater control over custom buttons, tool images, menus, dockable panes, and automated processes.\n\nThe general development process includes:\n\n1. Install Visual Studio and the compatible ArcGIS Pro SDK for .NET.\n2. Create an ArcGIS Pro Module Add-in project.\n3. Define custom ribbon tabs, groups, and buttons within the `Config.daml` configuration file.\n4. Create custom tool icons using transparent PNG images, typically in 16 × 16 and 32 × 32 pixel sizes.\n5. Reference the images within the DAML configuration using the `smallImage` and `largeImage` properties.\n6. Implement tool functionality using C#, including calls to existing geoprocessing tools or custom Python script tools.\n7. Build, test, and distribute the resulting `.esriAddInX` file.\n\nAI can also assist throughout this process by generating custom icon concepts, drafting DAML configurations, developing C# code, and troubleshooting errors."
+        },
+        {
+          "id": "section-mx9xqu0f-90lka",
+          "type": "text",
+          "heading": "The Benefits of Ribbon Customization",
+          "text": "Although individual time savings may seem insignificant, reducing repetitive interactions throughout the workday can contribute to meaningful improvements in productivity.\n\nCustom add-ins can take these improvements even further by combining multiple processing steps into a single button, standardizing analytical procedures, and simplifying complex workflows."
+        },
+        {
+          "id": "section-mx9y2sdc-08bc0",
+          "type": "image",
+          "image": "images/upload-1796446959783.jpg",
+          "alt": "Default workflow versus customized workflow.",
+          "caption": ""
+        },
+        {
+          "id": "section-mx9xtgyh-jyl31",
+          "type": "text",
+          "heading": "Final Thoughts",
+          "text": "Improving GIS efficiency does not always require developing complex automation scripts or investing in new technology. Sometimes, it is about improving how we interact with the tools we already have.\n\nBy combining ribbon customization, custom add-ins, and AI-assisted development, GIS professionals can create more intuitive, efficient, and standardized working environments.\n\nThe goal is simple: spend less time navigating the software and more time solving spatial problems."
+        },
+        {
+          "id": "section-mx9xtzxd-een4q",
+          "type": "image",
+          "image": "images/upload-1796446681484.jpg",
+          "alt": "Custom ArcGIS Pro ribbon with workflow tools. ",
+          "caption": ""
+        }
+      ]
+    }
+  ]
 }
